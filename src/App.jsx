@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import RequireAuth from './components/RequireAuth';
 import AdminShell from './components/AdminShell';
+import MobileBlock, { useIsMobile } from './components/MobileBlock';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
 import Overview from './pages/Overview';
@@ -62,6 +63,9 @@ const PAGES = {
 // All admin pages live inside the AdminShell (sidebar + top bar). Each page
 // currently renders a placeholder; real pages replace them one by one.
 export default function App() {
+  const isMobile = useIsMobile();
+  if (isMobile) return <MobileBlock />;
+
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
